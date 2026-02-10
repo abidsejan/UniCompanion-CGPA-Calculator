@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniCompanion CGPA Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Overlay 
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="loading"></div>
+            <p>Loading...</p>
+        </div>
+    </div> -->
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="university-logo-container">
+                    <img id="university-logo" src="https://picsum.photos/seed/default-logo/80/80.jpg" alt="University Logo">
+                </div>
+                <div class="header-text" style="display:flex;flex-direction:column;justify-content:center;align-items:center;">
+                    <h1 id="university-name" class="university-name" style="margin:0; font-size:2.5rem;">University</h1>
+                    <h2 class="page-title" style="margin:4px 0 0"><i class="fas fa-calculator"></i> CGPA Calculator</h2>
+                    <p class="tagline" style="margin:2px 0 0">Calculate your CGPA accurately</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="back-button">
+            <a href="index.html" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to University Selection
+            </a>
+        </div>
+
+        <section class="calculator-section">
+            <div class="calculator-container">
+                <div class="calculator-left">
+                    <div class="current-cgpa">
+                        <h3>Current CGPA and Credits</h3>
+                        <div class="input-group">
+                            <label for="current-cgpa">Current CGPA:</label>
+                            <input type="number" id="current-cgpa" min="0" max="4" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label for="credits-completed">Credits Completed:</label>
+                            <input type="number" id="credits-completed" min="0" step="0.5" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="new-semester">
+                        <h3>New Semester Courses</h3>
+                        <div class="courses-container" id="courses-container">
+                            <!-- Courses will be dynamically added here -->
+                        </div>
+                        <button id="add-course-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Course</button>
+                    </div>
+
+                    <div class="retake-courses">
+                        <h3>Retake Course Calculation</h3>
+                        <div class="retake-container" id="retake-container">
+                            <!-- Retake courses will be dynamically added here -->
+                        </div>
+                        <button id="add-retake-btn" class="btn btn-retake"><i class="fas fa-redo"></i> Add Retake Course</button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="calculate-btn" class="btn btn-success"><i class="fas fa-calculator"></i> Calculate CGPA</button>
+                        <button id="reset-btn" class="btn btn-danger"><i class="fas fa-sync-alt"></i> Reset All</button>
+                    </div>
+                </div>
+
+                <div class="calculator-right">
+                    <div class="grading-policy">
+                        <h3>Grading Policy</h3>
+                        <div class="grading-table" id="grading-table">
+                            <!-- Grading table will be dynamically populated based on selected university -->
+                        </div>
+                    </div>
+
+                    <div class="results">
+                        <h3>Results</h3>
+                        <div class="result-item">
+                            <span>Semester GPA:</span>
+                            <span id="semester-gpa">N/A</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Total Credit Hours:</span>
+                            <span id="total-credits">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Cumulative CGPA:</span>
+                            <span id="cumulative-cgpa">N/A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UniCompanion CGPA Calculator. All rights reserved.</p>
+            <p>Disclaimer: This calculator provides estimates based on the information provided. Please check with your university for official calculations.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

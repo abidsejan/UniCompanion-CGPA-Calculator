@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniCompanion CGPA Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> UniCompanion CGPA Calculator</h1>
+            <p>Calculate your CGPA accurately for universities in Bangladesh</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="university-selection">
+            <h2>Select Your University</h2>
+            <div class="universities-grid">
+                <div class="university-card" data-university="aiub">
+                    <input type="radio" id="aiub" name="university" value="aiub">
+                    <label for="aiub">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/8/8c/American_International_University-Bangladesh_Monogram.svg" alt="AIUB Logo">
+                        <span>American International University Bangladesh</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="brac">
+                    <input type="radio" id="brac" name="university" value="brac">
+                    <label for="brac">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/4/40/BRAC_University_monogram.svg" alt="BRAC University Logo">
+                        <span>BRAC University</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="nsu">
+                    <input type="radio" id="nsu" name="university" value="nsu">
+                    <label for="nsu">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/e/e0/North_South_University_Monogram.svg" alt="NSU Logo">
+                        <span>North South University</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="iub">
+                    <input type="radio" id="iub" name="university" value="iub">
+                    <label for="iub">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%AA%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F_%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%2C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B.svg" alt="IUB Logo">
+                        <span>Independent University Bangladesh</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="ewu">
+                    <input type="radio" id="ewu" name="university" value="ewu">
+                    <label for="ewu">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/16/East-west-university-LogoSVG.svg" alt="EWU Logo">
+                        <span>East West University</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="aust">
+                    <input type="radio" id="aust" name="university" value="aust">
+                    <label for="aust">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/a/ac/Ahsanullah_University_of_Science_and_Technology_Logo.svg" alt="AUST Logo">
+                        <span>Ahsanullah University of Science and Technology</span>
+                    </label>
+                </div>
+                
+                <div class="university-card" data-university="diu">
+                    <input type="radio" id="diu" name="university" value="diu">
+                    <label for="diu">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/e/e8/Daffodil_International_University_Monogram.svg" alt="DIU Logo">
+                        <span>Daffodil International University</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="action-container">
+                <button id="continue-btn" class="btn btn-primary" disabled>
+                    <i class="fas fa-arrow-right"></i> Continue to Calculator
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UniCompanion CGPA Calculator. All rights reserved.</p>
+            <p>Disclaimer: This calculator provides estimates based on the information provided. Please check with your university for official calculations.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const universityCards = document.querySelectorAll('.university-card');
+            const continueBtn = document.getElementById('continue-btn');
+            let selectedUniversity = null;
+
+            // University selection event listeners
+            universityCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove previous selection
+                    universityCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selection to current card
+                    this.classList.add('selected');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    selectedUniversity = radio.value;
+                    
+                    // Enable continue button
+                    continueBtn.disabled = false;
+                });
+            });
+
+            // Continue button event listener
+            continueBtn.addEventListener('click', function() {
+                if (selectedUniversity) {
+                    // Store selected university in localStorage
+                    localStorage.setItem('selectedUniversity', selectedUniversity);
+                    
+                    // Redirect to calculator page
+                    window.location.href = 'calculator.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
