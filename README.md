@@ -38,6 +38,8 @@ More universities can be added in future updates.
 
 ## 📸 Preview
 
+To see visit this - https://uni-companion-cgpa-calculator.vercel.app
+
 <img width="1582" height="1035" alt="home" src="https://github.com/user-attachments/assets/926b1cd3-b353-472f-bfa1-91a3828da311" />
 
 
